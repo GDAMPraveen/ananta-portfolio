@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 
 const SPRINGER_PAPER = {
-  status: "Submitted · Late 2026",
+  status: "Submitted · Nov 2026",
   venue: "Springer — Journal of Mathematical Biology",
   role: "First Author",
   title:
@@ -25,16 +25,16 @@ const SPRINGER_PAPER = {
     "MATLAB",
   ],
   compartments: [
-    { id: "M_h", label: "Healthy Melanocytes" },
-    { id: "M_d", label: "Damaged Melanocytes" },
-    { id: "I_h", label: "Healthy Immune Cells" },
-    { id: "I_a", label: "Autoreactive Immune Cells" },
-    { id: "R", label: "Regenerative Support Cells" },
+    { id: "M_h", sym: "M", sub: "h", label: "Healthy Melanocytes" },
+    { id: "M_d", sym: "M", sub: "d", label: "Damaged Melanocytes" },
+    { id: "I_h", sym: "I", sub: "h", label: "Healthy Immune Cells" },
+    { id: "I_a", sym: "I", sub: "a", label: "Autoreactive Immune Cells" },
+    { id: "R", sym: "R", sub: null, label: "Regenerative Support Cells" },
   ],
   bibtex: `@unpublished{praveen2026vitiligo,
   author  = {Praveen S and Achar, Sindhu J},
   title   = {A Fractional-Order Mathematical Model for Vitiligo Dynamics Incorporating Immune Response, Oxidative Stress, Regeneration, and Therapeutic Intervention},
-  note    = {Submitted to Journal of Mathematical Biology (Springer), 2026},
+  note    = {Submitted to Journal of Mathematical Biology (Springer), November 2026},
   year    = {2026}
 }`,
 };
@@ -73,6 +73,13 @@ const OPEN_SOURCE_PRS = [
 
 export default function Research() {
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   async function handleCopyBibtex() {
     try {
@@ -88,7 +95,8 @@ export default function Research() {
       document.body.removeChild(textarea);
     }
     setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
+    if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => setCopied(false), 1800);
   }
 
   return (
@@ -163,13 +171,20 @@ export default function Research() {
                   5-Compartment Caputo System
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                  {SPRINGER_PAPER.compartments.map((c) => (
+                  {SPRINGER_PAPER.compartments.map((c, idx) => (
                     <div
                       key={c.id}
-                      className="rounded-xl border border-hairline bg-surface px-3 py-2.5 text-center"
+                      className={`rounded-xl border border-hairline bg-surface px-3 py-2.5 text-center ${
+                        idx === SPRINGER_PAPER.compartments.length - 1
+                          ? "col-span-2 sm:col-span-1"
+                          : ""
+                      }`}
                     >
                       <div className="font-mono text-xs font-medium text-accent">
-                        {c.id}
+                        {c.sym}
+                        {c.sub && (
+                          <sub className="text-[0.72em]">{c.sub}</sub>
+                        )}
                       </div>
                       <div className="text-[10px] text-ink-muted mt-1 leading-tight">
                         {c.label}
@@ -197,7 +212,7 @@ export default function Research() {
                 type="button"
                 onClick={handleCopyBibtex}
                 aria-live="polite"
-                className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-3.5 py-1.5 font-mono text-[11px] text-ink hover:border-accent transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-3.5 py-1.5 font-mono text-[11px] text-ink hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated"
               >
                 {copied ? (
                   <Check className="w-3.5 h-3.5 text-accent" />
