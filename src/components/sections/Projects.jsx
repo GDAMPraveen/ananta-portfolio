@@ -92,6 +92,77 @@ const PROJECTS = [
     ],
   },
   {
+    slug: "quant-portfolio-risk-engine",
+    title: "Quant Portfolio & Derivatives Risk Engine",
+    eyebrow: "Deployed Flagship · Quantitative Finance",
+    tagline:
+      "Full-stack quantitative risk platform combining RMT-denoised spectral PCA, walk-forward portfolio optimization, PDE derivatives pricing, and automated PDF tearsheets.",
+    status: "Deployed on Render",
+    period: "Nov 2026",
+    featured: true,
+    visualType: "quant",
+    categories: ["ai-ml", "fullstack"],
+    githubUrl: "https://github.com/GDAMPraveen/quant-portfolio-risk-engine",
+    liveUrl: "https://quant-portfolio-risk-engine.onrender.com/",
+    deploymentNote: "Dockerized on Render (FastAPI + React)",
+    stack: [
+      "Python",
+      "FastAPI",
+      "WebSockets",
+      "React",
+      "Plotly",
+      "NumPy",
+      "SciPy",
+      "Docker",
+    ],
+    metrics: [
+      { value: "16 Assets", label: "2,310 Trading Days" },
+      { value: "p ≈ 1.90", label: "PDE Convergence" },
+      { value: "MVO + HRP", label: "Walk-Forward" },
+      { value: "Auto PDF", label: "Risk Tearsheets" },
+    ],
+    summary:
+      "A 5-layer quantitative portfolio and derivatives analytics engine built on a multi-regime dataset spanning 16 global assets and 2,310 trading days. Integrates Random Matrix Theory (RMT)-denoised spectral PCA, out-of-sample walk-forward backtests across Mean-Variance Optimization (MVO) and Hierarchical Risk Parity (HRP), PDE-based derivatives pricing (verified empirical convergence p ≈ 1.90) with MLE-calibrated Vasicek short-rate parameters (κ = 0.154, θ = 4.16%), a live WebSocket trading terminal, and automated PDF risk tearsheets.",
+    problem:
+      "Sample covariance matrices estimated from noisy multi-asset returns routinely amplify estimation error during regime shifts, destabilizing classical portfolio weights. Meanwhile, derivative pricing and portfolio risk auditing are often fragmented across static notebooks instead of reproducible, verifiable systems.",
+    architecture: [
+      {
+        layer: "01",
+        name: "Multi-Regime Data",
+        detail: "Ingests 16 global assets across 2,310 trading days spanning distinct market regimes.",
+      },
+      {
+        layer: "02",
+        name: "RMT Spectral PCA",
+        detail: "Denoises empirical covariance matrices via Random Matrix Theory and eigen-analysis.",
+      },
+      {
+        layer: "03",
+        name: "Portfolio Engine",
+        detail: "Out-of-sample walk-forward backtests comparing Mean-Variance and HRP allocations.",
+      },
+      {
+        layer: "04",
+        name: "PDE & Vasicek",
+        detail: "PDE derivatives pricing (p ≈ 1.90) and MLE-calibrated Vasicek parameters (κ=0.154, θ=4.16%).",
+      },
+      {
+        layer: "05",
+        name: "Terminal & Audit",
+        detail: "FastAPI WebSockets, React/Plotly live risk monitoring, and automated PDF tearsheets.",
+      },
+    ],
+    decisions: [
+      "Filtered empirical covariance matrices with RMT-denoised spectral PCA before allocation so noisy eigenvalues do not distort portfolio weights.",
+      "Benchmarked Mean-Variance against Hierarchical Risk Parity strictly via out-of-sample walk-forward backtests rather than in-sample curve fitting.",
+      "Verified numerical PDE solver convergence empirically (p ≈ 1.90) and paired MLE Vasicek calibration with automated PDF tearsheets for repeatable risk audits.",
+    ],
+    nextUp: [
+      "Add stochastic volatility (Heston) pricing benchmarks alongside the current PDE solvers.",
+      "Expand transaction-cost and slippage modeling inside the walk-forward backtest loop.",
+    ],
+  },
+  {
     slug: "explainable-credit-risk",
     title: "Explainable Credit Risk & MRM",
     eyebrow: "Deployed Flagship · Regulated FinTech ML",
@@ -426,40 +497,81 @@ const PROJECTS = [
   {
     slug: "sayukta-water-ai",
     title: "SAYUKTA — Water AI",
-    eyebrow: "Horizon Prototype · Smart Campus",
+    eyebrow: "Applied ML · Smart Campus",
     tagline:
-      "AI-based water demand forecasting and pump schedule optimization prototype designed for campus operations and smart-city scaling.",
-    status: "Deployed Prototype",
-    period: "2026 · Pilot Next",
+      "AI-based water demand forecasting and pump schedule optimization web app built for campus operations and resource efficiency.",
+    status: "Deployed on Streamlit",
+    period: "2026",
     featured: false,
     visualType: "default",
-    categories: ["concept", "research-geo"],
+    categories: ["ai-ml", "research-geo"],
     githubUrl: "https://github.com/GDAMPraveen/AI-Based-Water-Demand-Forecast",
     liveUrl: "https://ai-based-water-demand-forecast-hvc7kkta5oif8bvytmhbp3.streamlit.app/",
-    deploymentNote: "Streamlit prototype · campus pilot next",
+    deploymentNote: "Hosted on Streamlit",
     stack: ["Python", "Streamlit", "Time-Series ML", "Optimization"],
     metrics: [
       { value: "Demand AI", label: "Forecasting" },
       { value: "Scheduling", label: "Pump Control" },
-      { value: "Streamlit", label: "Live Prototype" },
-      { value: "Pilot → Scale", label: "Campus Goal" },
+      { value: "Streamlit", label: "Deployed App" },
+      { value: "Smart Campus", label: "Target Domain" },
     ],
     summary:
-      "An interactive forecasting prototype aimed at predicting daily campus water consumption with machine learning to optimize pumping schedules and reduce waste, built to be validated on real university operational logs before scaling across campuses.",
+      "An interactive forecasting and scheduling application that predicts daily campus water consumption with machine learning and optimizes pumping schedules to reduce water overflow and unnecessary energy draw.",
     problem:
       "Manual pumping schedules routinely over-pump during low-demand intervals or risk shortfall during peak hours, wasting both water and electricity.",
     architecture: [
-      { layer: "01", name: "Sensing", detail: "Tank level, inflow/outflow, and occupancy calendar signals." },
-      { layer: "02", name: "Forecaster", detail: "Time-series ML predictor for daily and peak demand." },
-      { layer: "03", name: "Optimizer", detail: "Constraint-aware scheduling cutting energy draw and overflow." },
-      { layer: "04", name: "Scale Layer", detail: "Multi-campus telemetry ready for smart-city integration." },
+      { layer: "01", name: "Input Signals", detail: "Tank level, inflow/outflow, and occupancy calendar inputs." },
+      { layer: "02", name: "Forecaster", detail: "Time-series ML predictor for daily and peak water demand." },
+      { layer: "03", name: "Optimizer", detail: "Constraint-aware scheduling reducing energy draw and overflow." },
+      { layer: "04", name: "Dashboard UI", detail: "Interactive Streamlit app for exploring forecasts and schedules." },
     ],
     decisions: [
-      "Deployed as an interactive Streamlit prototype while keeping live water- or energy-savings claims gated on collecting real campus sensor logs.",
+      "Paired demand forecasting directly with constraint-aware pump scheduling inside one interactive Streamlit dashboard rather than stopping at a standalone forecast chart.",
+      "Kept live water- and energy-savings claims decoupled from the demo until validated against real campus sensor telemetry.",
     ],
     nextUp: [
-      "Run a supervised pilot inside a live campus environment to collect real consumption data.",
-      "Benchmark seasonal baselines against ML forecasters before locking scheduling rules.",
+      "Connect to live campus IoT tank sensors to benchmark against real historical consumption.",
+      "Extend to multi-campus telemetry for broader municipal-scale scheduling.",
+    ],
+  },
+  {
+    slug: "river-interlinking-twin",
+    title: "National River Interlinking",
+    eyebrow: "Horizon Concept · Network Optimization",
+    tagline:
+      "Uncertainty-aware, 20-basin national graph model for transferring surplus monsoon water via existing reservoirs under strict quota and e-flow constraints.",
+    status: "Upcoming · 2027",
+    period: "2027 Roadmap",
+    featured: false,
+    visualType: "default",
+    categories: ["concept", "research-geo"],
+    githubUrl: null,
+    liveUrl: null,
+    deploymentNote: "Concept & formulation · build planned",
+    stack: ["Network Flow", "Optimization", "Graph Modeling", "Python"],
+    metrics: [
+      { value: "20 Basins", label: "National Graph" },
+      { value: "Min-Cost Flow", label: "Optimization" },
+      { value: "E-Flow", label: "Ocean Constraints" },
+      { value: "Quotas", label: "Inter-State Rules" },
+    ],
+    summary:
+      "A Mathematics & Computing research concept framing nationwide water scarcity mitigation as an uncertainty-aware digital twin over a 20-basin graph. Focuses on reusing existing reservoirs to route surplus monsoon water while strictly enforcing inter-state water-sharing quotas and ecological flow to the oceans.",
+    problem:
+      "India's monsoon rainfall is highly skewed across basins and seasons, yet naive water-transfer models ignore reservoir capacity, ecological outflow requirements, inter-state allocation treaties, and hydrological uncertainty.",
+    architecture: [
+      { layer: "01", name: "20-Basin Graph", detail: "Directed network linking existing reservoirs, transfer links, and sinks." },
+      { layer: "02", name: "Hydrology Layer", detail: "Monsoon inflow uncertainty and seasonal storage physics constraints." },
+      { layer: "03", name: "Flow Optimizer", detail: "Constrained network-flow solver routing surplus water without violations." },
+      { layer: "04", name: "Policy Guardrails", detail: "Hard constraints preserving inter-state quotas and ocean environmental flow." },
+    ],
+    decisions: [
+      "Scoped around reusing existing reservoirs rather than assuming unconstrained new mega-dam construction.",
+      "Treats inter-state water quotas and minimum environmental flow to the oceans as hard feasibility constraints, not soft penalties.",
+    ],
+    nextUp: [
+      "Assemble public basin-level inflow, storage, and quota datasets across the 20-basin graph.",
+      "Build the deterministic baseline network-flow solver before introducing stochastic monsoon scenarios.",
     ],
   },
 ];
@@ -535,6 +647,73 @@ function ProjectVisual({ type }) {
         ))}
         <text x="24" y="22" fontSize="9" fill="var(--text-light)" fontFamily="JetBrains Mono, monospace">
           90% CONFORMAL BAND · R² = 0.9036
+        </text>
+      </svg>
+    );
+  }
+
+  if (type === "quant") {
+    const eigenBars = [
+      { x: 256, h: 86, sig: true },
+      { x: 274, h: 58, sig: true },
+      { x: 292, h: 40, sig: true },
+      { x: 310, h: 24, sig: false },
+      { x: 328, h: 20, sig: false },
+      { x: 346, h: 17, sig: false },
+      { x: 364, h: 14, sig: false },
+      { x: 382, h: 11, sig: false },
+    ];
+    const cloud = [
+      [56, 126], [72, 118], [84, 108], [96, 120], [108, 98],
+      [122, 112], [134, 92], [148, 104], [162, 86], [176, 98],
+      [190, 82], [116, 84], [140, 74], [168, 68],
+    ];
+    return (
+      <svg viewBox="0 0 420 165" className="w-full h-full" role="img" aria-label="Efficient frontier and RMT spectral eigenvalue chart">
+        {/* Left: Efficient frontier */}
+        <line x1="36" y1="38" x2="36" y2="140" stroke="var(--border)" strokeWidth="1.2" />
+        <line x1="36" y1="140" x2="212" y2="140" stroke="var(--border)" strokeWidth="1.2" />
+        {cloud.map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r="2.2" fill="var(--sky)" opacity="0.4" />
+        ))}
+        <path
+          d="M52,130 Q74,80 124,62 T204,48"
+          fill="none"
+          stroke="var(--accent)"
+          strokeWidth="2.3"
+          strokeLinecap="round"
+        />
+        <circle cx="104" cy="70" r="4" fill="var(--bg-elevated)" stroke="var(--peach)" strokeWidth="2" />
+        <text x="112" y="73" fontSize="8" fill="var(--text-light)" fontFamily="JetBrains Mono, monospace">
+          HRP
+        </text>
+        <circle cx="152" cy="54" r="4" fill="var(--bg-elevated)" stroke="var(--sky)" strokeWidth="2" />
+        <text x="160" y="57" fontSize="8" fill="var(--text-light)" fontFamily="JetBrains Mono, monospace">
+          MVO
+        </text>
+        {/* Right: RMT eigenvalue spectrum */}
+        <line x1="246" y1="140" x2="398" y2="140" stroke="var(--border)" strokeWidth="1.2" />
+        <line x1="305" y1="42" x2="305" y2="140" stroke="var(--peach)" strokeDasharray="3 3" strokeOpacity="0.8" />
+        {eigenBars.map((b) => (
+          <rect
+            key={b.x}
+            x={b.x}
+            y={140 - b.h}
+            width="12"
+            height={b.h}
+            rx="2.5"
+            fill={b.sig ? "var(--accent)" : "var(--sky)"}
+            opacity={b.sig ? 0.88 : 0.35}
+          />
+        ))}
+        <text x="310" y="52" fontSize="7.5" fill="var(--text-light)" fontFamily="JetBrains Mono, monospace">
+          λ+ RMT
+        </text>
+        <text x="28" y="22" fontSize="9" fill="var(--text-light)" fontFamily="JetBrains Mono, monospace">
+          MVO · HRP · RMT SPECTRAL PCA
+        </text>
+        <text x="392" y="22" textAnchor="end" fontSize="8.5" fill="var(--text-light)" fontFamily="JetBrains Mono, monospace">
+          PDE p ≈ 1.90
         </text>
       </svg>
     );
@@ -637,13 +816,10 @@ function ProjectVisual({ type }) {
         {[62, 89, 116].map((y) => (
           <line key={y} x1="28" y1={y} x2="392" y2={y} stroke="var(--border)" strokeOpacity="0.55" strokeDasharray="2 5" />
         ))}
-        {/* Primary crater hazard zone */}
         <circle cx="272" cy="92" r="42" fill="var(--peach)" fillOpacity="0.16" stroke="var(--peach)" strokeOpacity="0.55" strokeWidth="1.2" />
         <circle cx="272" cy="92" r="27" fill="var(--peach)" fillOpacity="0.22" stroke="var(--peach)" strokeOpacity="0.6" strokeDasharray="3 3" />
         <circle cx="272" cy="92" r="14" fill="var(--accent)" fillOpacity="0.14" stroke="var(--border)" />
-        {/* Secondary crater hazard */}
         <circle cx="176" cy="116" r="12" fill="var(--peach)" fillOpacity="0.22" stroke="var(--peach)" strokeOpacity="0.55" />
-        {/* Ranked safe landing zones */}
         {zones.map((z) => (
           <g key={z.rank}>
             <circle cx={z.x} cy={z.y} r={z.r} fill="var(--accent)" fillOpacity="0.1" stroke="var(--accent)" strokeOpacity="0.55" strokeDasharray="3 3" />
@@ -710,7 +886,6 @@ function CaseStudyModal({ project, onClose }) {
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-4xl max-h-[88vh] overflow-y-auto rounded-3xl border border-hairline bg-surface-elevated shadow-2xl"
       >
-        {/* Sticky modal bar */}
         <div
           style={{ backgroundColor: "var(--nav-bg)" }}
           className="sticky top-0 z-10 backdrop-blur-xl border-b border-hairline px-6 py-4 flex items-center justify-between gap-4"
@@ -741,15 +916,17 @@ function CaseStudyModal({ project, onClose }) {
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-ink text-canvas px-4 py-2 text-xs font-medium hover:bg-accent hover:text-white transition-colors"
-              >
-                <GithubIcon />
-                View Repository
-              </a>
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-ink text-canvas px-4 py-2 text-xs font-medium hover:bg-accent hover:text-white transition-colors"
+                >
+                  <GithubIcon />
+                  View Repository
+                </a>
+              )}
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
@@ -803,7 +980,6 @@ function CaseStudyModal({ project, onClose }) {
             </div>
           </div>
 
-          {/* Architecture Flow */}
           <div className="rounded-2xl border border-hairline bg-surface p-5">
             <div className="flex items-center justify-between gap-2 mb-4">
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
@@ -832,7 +1008,6 @@ function CaseStudyModal({ project, onClose }) {
             </div>
           </div>
 
-          {/* Decisions & Next Upgrades */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="rounded-2xl border border-hairline bg-surface p-5">
               <h4 className="font-serif text-xl text-ink flex items-center gap-2">
@@ -957,99 +1132,116 @@ export default function Projects() {
             transition={{ duration: 0.28, ease: "easeOut" }}
             className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6"
           >
-            {flagships.map((project) => (
-              <article
-                key={project.slug}
-                style={{ boxShadow: "var(--shadow)" }}
-                className="group rounded-2xl border border-hairline bg-surface-elevated overflow-hidden flex flex-col transition-colors duration-300 hover:border-accent/50"
-              >
-                <div className="h-44 sm:h-48 bg-canvas border-b border-hairline p-3 overflow-hidden">
-                  <ProjectVisual type={project.visualType} />
-                </div>
+            {flagships.map((project, idx) => {
+              const isWide =
+                flagships.length > 1 &&
+                flagships.length % 2 === 1 &&
+                idx === flagships.length - 1;
 
-                <div className="p-6 sm:p-7 flex-1 flex flex-col">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-accent">
-                      {project.eyebrow}
-                    </span>
-                    <span className="rounded-full border border-hairline bg-surface px-2.5 py-0.5 font-mono text-[10px] text-ink-muted">
-                      {project.status}
-                    </span>
+              return (
+                <article
+                  key={project.slug}
+                  style={{ boxShadow: "var(--shadow)" }}
+                  className={`group rounded-2xl border border-hairline bg-surface-elevated overflow-hidden flex flex-col transition-colors duration-300 hover:border-accent/50 ${
+                    isWide ? "lg:col-span-2 lg:grid lg:grid-cols-12" : ""
+                  }`}
+                >
+                  <div
+                    className={`bg-canvas p-3 overflow-hidden border-hairline ${
+                      isWide
+                        ? "h-44 sm:h-48 lg:h-full lg:col-span-5 border-b lg:border-b-0 lg:border-r flex items-center"
+                        : "h-44 sm:h-48 border-b"
+                    }`}
+                  >
+                    <ProjectVisual type={project.visualType} />
                   </div>
 
-                  <h3 className="mt-3 text-2xl sm:text-3xl font-serif text-ink">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="text-left hover:text-accent transition-colors"
-                    >
-                      {project.title}
-                    </button>
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                    {project.tagline}
-                  </p>
-
-                  <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-hairline">
-                    {project.metrics.map((m) => (
-                      <div key={m.label}>
-                        <div className="font-mono text-xs sm:text-[13px] font-medium text-ink">
-                          {m.value}
-                        </div>
-                        <div className="text-[11px] text-ink-muted mt-0.5 leading-tight">
-                          {m.label}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap gap-1.5">
-                    {project.stack.slice(0, 6).map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md bg-surface px-2 py-0.5 font-mono text-[10px] text-ink-muted border border-hairline"
-                      >
-                        {tech}
+                  <div className={`p-6 sm:p-7 flex-1 flex flex-col ${isWide ? "lg:col-span-7" : ""}`}>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-accent">
+                        {project.eyebrow}
                       </span>
-                    ))}
-                  </div>
+                      <span className="rounded-full border border-hairline bg-surface px-2.5 py-0.5 font-mono text-[10px] text-ink-muted">
+                        {project.status}
+                      </span>
+                    </div>
 
-                  <div className="mt-auto pt-6 flex flex-wrap items-center justify-between gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-accent transition-colors"
-                    >
-                      <span>Read Case Study</span>
-                      <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </button>
-
-                    <div className="flex items-center gap-3 text-xs text-ink-muted">
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 hover:text-accent transition-colors"
-                        >
-                          <ExternalLink className="w-3.5 h-3.5" />
-                          Live
-                        </a>
-                      )}
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 hover:text-accent transition-colors"
+                    <h3 className="mt-3 text-2xl sm:text-3xl font-serif text-ink">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        className="text-left hover:text-accent transition-colors"
                       >
-                        <GithubIcon />
-                        Code
-                      </a>
+                        {project.title}
+                      </button>
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                      {project.tagline}
+                    </p>
+
+                    <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-hairline">
+                      {project.metrics.map((m) => (
+                        <div key={m.label}>
+                          <div className="font-mono text-xs sm:text-[13px] font-medium text-ink">
+                            {m.value}
+                          </div>
+                          <div className="text-[11px] text-ink-muted mt-0.5 leading-tight">
+                            {m.label}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap gap-1.5">
+                      {project.stack.slice(0, 6).map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-md bg-surface px-2 py-0.5 font-mono text-[10px] text-ink-muted border border-hairline"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="mt-auto pt-6 flex flex-wrap items-center justify-between gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-accent transition-colors"
+                      >
+                        <span>Read Case Study</span>
+                        <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </button>
+
+                      <div className="flex items-center gap-3 text-xs text-ink-muted">
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 hover:text-accent transition-colors"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" />
+                            Live
+                          </a>
+                        )}
+                        {project.githubUrl && (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 hover:text-accent transition-colors"
+                          >
+                            <GithubIcon />
+                            Code
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </motion.div>
         )}
 
@@ -1060,7 +1252,9 @@ export default function Projects() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
-            className="mt-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"
+            className={`mt-7 grid grid-cols-1 md:grid-cols-2 gap-5 ${
+              secondary.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
+            }`}
           >
             {secondary.map((project) => (
               <article
@@ -1116,15 +1310,20 @@ export default function Projects() {
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     )}
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${project.title} repository on GitHub`}
-                      className="text-ink-muted hover:text-accent transition-colors"
-                    >
-                      <GithubIcon />
-                    </a>
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${project.title} repository on GitHub`}
+                        className="text-ink-muted hover:text-accent transition-colors"
+                      >
+                        <GithubIcon />
+                      </a>
+                    )}
+                    {!project.liveUrl && !project.githubUrl && (
+                      <span className="font-mono text-[10px] text-ink-muted">Planned</span>
+                    )}
                   </div>
                 </div>
               </article>
