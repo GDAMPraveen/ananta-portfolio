@@ -234,70 +234,73 @@ const PROJECTS = [
   {
     slug: "lunar-mapper",
     title: "Lunar_mapper",
-    eyebrow: "Research CV · ISRO Chandrayaan-2 Geospatial",
+    eyebrow: "Deployed Flagship · 3D Lunar GIS",
     tagline:
-      "Orbital imagery registration pipeline aligning Chandrayaan-2 OHRC strips onto TMC-2 PDS4 datasets with photometric correction and 3D projection.",
-    status: "Completed",
-    period: "Sep 2026",
+      "Interactive 3D lunar GIS platform for ISRO Chandrayaan-2 PDS4 data (TMC-2, OHRC, IIRS) with photometric correction, SfS/DTM terrain reconstruction, landing-site hazard mapping, and PDF mission reports.",
+    status: "Deployed on Render",
+    period: "Sep – Dec 2026",
     featured: true,
     visualType: "lunar",
-    categories: ["research-geo", "ai-ml"],
+    categories: ["research-geo", "ai-ml", "fullstack"],
     githubUrl: "https://github.com/GDAMPraveen/Lunar_mapper",
     liveUrl: "https://lunar-mapper.onrender.com/",
-    deploymentNote: "Flask backend pipeline + PDS4 tools",
+    deploymentNote: "Dockerized on Render (Flask + Gunicorn)",
     stack: [
       "Python",
-      "OpenCV",
-      "SIFT / FLANN / RANSAC",
-      "pds4_tools",
-      "Lunar-Lambert",
       "Flask",
+      "CesiumJS",
+      "Three.js",
+      "OpenCV",
+      "SciPy",
+      "ReportLab",
+      "Docker",
     ],
     metrics: [
-      { value: "PDS4", label: "Mission Metadata" },
-      { value: "OHRC → TMC-2", label: "Cross-Sensor" },
-      { value: "SIFT + RANSAC", label: "Matching" },
-      { value: "3D Sphere", label: "Projection" },
+      { value: "3 Sensors", label: "TMC-2 · OHRC · IIRS" },
+      { value: "99.9%", label: "SIFT Inliers (OHRC)" },
+      { value: "SfS + DTM", label: "3D Terrain Modes" },
+      { value: "Auto PDF", label: "Mission Reports" },
     ],
     summary:
-      "Geospatial computer vision pipeline for ISRO Chandrayaan-2 orbital archives. Parses PDS4 metadata via pds4_tools, applies Lunar-Lambert photometric correction, registers high-resolution OHRC strips onto TMC-2 reference imagery with SIFT/FLANN/RANSAC, and projects aligned outputs into 3D spherical coordinates.",
+      "Full-stack 3D lunar GIS web application for ISRO Chandrayaan-2 PDS4 orbital products (TMC-2, OHRC, and 16-band IIRS hyperspectral cubes), bundled with 5 cropped presets (~15 MB) and custom uploads up to 100 MB. Parses PDS4 XML and raw .img/.qub binaries in pure Python, runs Lunar-Lambert photometric correction with SIFT/RANSAC consistency checks, projects layers onto a CesiumJS lunar globe, reconstructs 3D terrain slabs in Three.js (Mode A relative SfS and Mode B/A+B calibrated DTM fusion), scores landing zones against Chandrayaan-3 Vikram slope limits, and exports print-ready ReportLab A4 PDF mission reports.",
     problem:
-      "Planetary imagery captured across orbits and sensors suffers from harsh sun-angle shifts, scale mismatches, and geometric distortion. Naive feature matchers break down on cratered, low-texture regolith without photometric normalization and outlier rejection.",
+      "Planetary orbital archives are typically locked inside heavy desktop GIS workflows and multi-gigabyte PDS4 binaries. Evaluating candidate lunar landing zones requires normalizing harsh sun-angle shifts across sensors, reconstructing local relief, combining slope, roughness, and shadow hazards, and clearly separating relative shading estimates from calibrated metric elevations.",
     architecture: [
       {
         layer: "01",
-        name: "PDS4 Parsing",
-        detail: "Extracts calibrated arrays and metadata from OHRC & TMC-2 archives.",
+        name: "Pure-Python PDS4",
+        detail: "Parses XML labels and raw .img/.qub rasters via NumPy & ElementTree—no GDAL.",
       },
       {
         layer: "02",
-        name: "Photometric Fix",
-        detail: "Lunar-Lambert normalization stabilizing illumination across sun angles.",
+        name: "Photometry & QC",
+        detail: "Lunar-Lambert correction, CLAHE, destriping, and synthetic SIFT/RANSAC checks.",
       },
       {
         layer: "03",
-        name: "Keypoints",
-        detail: "Extracts scale-invariant crater and ridge features using SIFT.",
+        name: "3D Terrain (A + B)",
+        detail: "Single-image SfS relief (Mode A) or calibrated DTM fusion (Mode B / A+B).",
       },
       {
         layer: "04",
-        name: "Registration",
-        detail: "FLANN matching paired with RANSAC homography outlier rejection.",
+        name: "Landing Analyzer",
+        detail: "Slope, roughness & shadow scoring (0–100) with border-padded zone ranking.",
       },
       {
         layer: "05",
-        name: "3D Projection",
-        detail: "Maps aligned strips onto spherical lunar coordinates via Flask.",
+        name: "GIS & PDF Export",
+        detail: "CesiumJS globe, Three.js slab viewer, and automated ReportLab A4 reports.",
       },
     ],
     decisions: [
-      "Ran Lunar-Lambert photometric correction before feature matching so shifting shadows stop distorting descriptor distances.",
-      "Combined FLANN matching with RANSAC geometric verification to filter false matches across repetitive craters.",
-      "Exposed processing through a Flask backend to separate heavy PDS4 handling from inspection.",
+      "Replaced heavy GDAL and pds4_tools runtime dependencies with pure-Python NumPy/ElementTree parsing and 5 bundled presets so the Docker image runs comfortably on Render's 512 MB Free tier (1 Gunicorn worker, 2 threads).",
+      "Padded the safe-zone mask before the Euclidean distance transform so ranked candidate landing circles (score × √clearance under Vikram ≤ 8° safe / ≤ 12° max slope limits) stay strictly inside the surveyed footprint without edge clipping.",
+      "Added explicit calibration banners in both the UI and exported PDFs distinguishing Mode A estimated relative SfS relief from Mode B/A+B calibrated metric DTM elevations.",
     ],
     nextUp: [
-      "Publish quantitative RMSE reprojection error benchmarks across varied illumination strips.",
-      "Compare learned feature matchers (such as SuperPoint/LightGlue) against classical SIFT.",
+      "Add optional GeoTIFF DTM parsing (via tifffile) and cross-sensor benchmarks against real TMC-2 derived DTMs.",
+      "Compile Tailwind CSS into a static bundle to remove the browser Play CDN warning in production.",
+      "Attach persistent object storage for generated reports and larger custom PDS4 uploads beyond ephemeral container disk.",
     ],
   },
   {
@@ -423,26 +426,26 @@ const PROJECTS = [
   {
     slug: "sayukta-water-ai",
     title: "SAYUKTA — Water AI",
-    eyebrow: "Horizon Concept · Smart Campus",
+    eyebrow: "Horizon Prototype · Smart Campus",
     tagline:
-      "AI-based water demand forecasting and pump schedule optimization designed for campus operations and smart-city scaling.",
-    status: "Completed",
-    period: "2027 Roadmap",
+      "AI-based water demand forecasting and pump schedule optimization prototype designed for campus operations and smart-city scaling.",
+    status: "Deployed Prototype",
+    period: "2026 · Pilot Next",
     featured: false,
     visualType: "default",
     categories: ["concept", "research-geo"],
     githubUrl: "https://github.com/GDAMPraveen/AI-Based-Water-Demand-Forecast",
     liveUrl: "https://ai-based-water-demand-forecast-hvc7kkta5oif8bvytmhbp3.streamlit.app/",
-    deploymentNote: "Roadmap concept · pilot next",
-    stack: ["Time-Series ML", "Optimization", "IoT Sensors", "Python"],
+    deploymentNote: "Streamlit prototype · campus pilot next",
+    stack: ["Python", "Streamlit", "Time-Series ML", "Optimization"],
     metrics: [
       { value: "Demand AI", label: "Forecasting" },
       { value: "Scheduling", label: "Pump Control" },
+      { value: "Streamlit", label: "Live Prototype" },
       { value: "Pilot → Scale", label: "Campus Goal" },
-      { value: "Smart City", label: "Long-Term" },
     ],
     summary:
-      "A forward-looking initiative aimed at predicting daily campus water consumption with machine learning to optimize pumping schedules, reduce waste, and test on real university operational data before scaling across campuses.",
+      "An interactive forecasting prototype aimed at predicting daily campus water consumption with machine learning to optimize pumping schedules and reduce waste, built to be validated on real university operational logs before scaling across campuses.",
     problem:
       "Manual pumping schedules routinely over-pump during low-demand intervals or risk shortfall during peak hours, wasting both water and electricity.",
     architecture: [
@@ -452,7 +455,7 @@ const PROJECTS = [
       { layer: "04", name: "Scale Layer", detail: "Multi-campus telemetry ready for smart-city integration." },
     ],
     decisions: [
-      "Presented transparently as a roadmap concept—collecting real campus logs comes before claiming savings.",
+      "Deployed as an interactive Streamlit prototype while keeping live water- or energy-savings claims gated on collecting real campus sensor logs.",
     ],
     nextUp: [
       "Run a supervised pilot inside a live campus environment to collect real consumption data.",
@@ -621,26 +624,40 @@ function ProjectVisual({ type }) {
   }
 
   if (type === "lunar") {
-    const pts = [[68, 60], [112, 96], [94, 130], [148, 54], [136, 120], [176, 84]];
+    const zones = [
+      { x: 104, y: 74, r: 24, rank: "1" },
+      { x: 158, y: 66, r: 16, rank: "2" },
+      { x: 108, y: 120, r: 16, rank: "3" },
+      { x: 352, y: 74, r: 16, rank: "4" },
+      { x: 348, y: 118, r: 14, rank: "5" },
+    ];
     return (
-      <svg viewBox="0 0 420 165" className="w-full h-full" role="img" aria-label="Chandrayaan-2 SIFT registration">
-        <rect x="28" y="36" width="166" height="108" rx="8" fill="none" stroke="var(--border)" />
-        <rect x="226" y="36" width="166" height="108" rx="8" fill="none" stroke="var(--border)" />
-        <circle cx="96" cy="94" r="22" fill="none" stroke="var(--sky)" strokeOpacity="0.4" />
-        <circle cx="304" cy="94" r="26" fill="none" stroke="var(--accent)" strokeOpacity="0.4" />
-        {pts.map(([x, y], i) => {
-          const rx = x + 206 + (i % 2 === 0 ? 6 : -4);
-          const ry = y + (i % 3 === 0 ? -4 : 5);
-          return (
-            <g key={i}>
-              <line x1={x} y1={y} x2={rx} y2={ry} stroke="var(--accent)" strokeOpacity="0.45" strokeWidth="1.2" strokeDasharray="3 4" />
-              <circle cx={x} cy={y} r="3.4" fill="var(--sky)" />
-              <circle cx={rx} cy={ry} r="3.4" fill="var(--accent)" />
-            </g>
-          );
-        })}
+      <svg viewBox="0 0 420 165" className="w-full h-full" role="img" aria-label="Chandrayaan-2 landing site hazard map">
+        <rect x="28" y="34" width="364" height="110" rx="8" fill="var(--accent)" fillOpacity="0.06" stroke="var(--border)" />
+        {[62, 89, 116].map((y) => (
+          <line key={y} x1="28" y1={y} x2="392" y2={y} stroke="var(--border)" strokeOpacity="0.55" strokeDasharray="2 5" />
+        ))}
+        {/* Primary crater hazard zone */}
+        <circle cx="272" cy="92" r="42" fill="var(--peach)" fillOpacity="0.16" stroke="var(--peach)" strokeOpacity="0.55" strokeWidth="1.2" />
+        <circle cx="272" cy="92" r="27" fill="var(--peach)" fillOpacity="0.22" stroke="var(--peach)" strokeOpacity="0.6" strokeDasharray="3 3" />
+        <circle cx="272" cy="92" r="14" fill="var(--accent)" fillOpacity="0.14" stroke="var(--border)" />
+        {/* Secondary crater hazard */}
+        <circle cx="176" cy="116" r="12" fill="var(--peach)" fillOpacity="0.22" stroke="var(--peach)" strokeOpacity="0.55" />
+        {/* Ranked safe landing zones */}
+        {zones.map((z) => (
+          <g key={z.rank}>
+            <circle cx={z.x} cy={z.y} r={z.r} fill="var(--accent)" fillOpacity="0.1" stroke="var(--accent)" strokeOpacity="0.55" strokeDasharray="3 3" />
+            <circle cx={z.x} cy={z.y} r="7.5" fill="var(--bg-elevated)" stroke="var(--sky)" strokeWidth="1.6" />
+            <text x={z.x} y={z.y + 3} textAnchor="middle" fontSize="8" fontWeight="600" fill="var(--text-heading)" fontFamily="JetBrains Mono, monospace">
+              {z.rank}
+            </text>
+          </g>
+        ))}
         <text x="28" y="22" fontSize="9" fill="var(--text-light)" fontFamily="JetBrains Mono, monospace">
-          OHRC → TMC-2 · SIFT + RANSAC
+          CHANDRAYAAN-2 · 3D GIS &amp; LANDING ZONES
+        </text>
+        <text x="392" y="22" textAnchor="end" fontSize="8.5" fill="var(--text-light)" fontFamily="JetBrains Mono, monospace">
+          SAFE ≤ 8° · MAX ≤ 12°
         </text>
       </svg>
     );
