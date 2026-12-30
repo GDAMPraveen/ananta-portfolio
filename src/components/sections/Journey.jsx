@@ -1,4 +1,3 @@
-
 import { useId, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
@@ -33,13 +32,19 @@ const JOURNEY_TABS = [
         period: "Sep 2026",
         title: "SymPy Open Source, Lunar_mapper & U2E",
         tag: "Shipped",
-        body: "Submitted SymPy PR #30632 (weak_normalizer tests in rde.py) and PR #30633 (HNF denominator coercion fix in modules.py). Pushed Lunar_mapper (Chandrayaan-2 TMC-2/OHRC registration) and the U2E dual-portal MERN job platform.",
+        body: "Submitted SymPy PR #30632 (weak_normalizer tests in rde.py) and PR #30633 (HNF denominator coercion fix in modules.py). Built the initial Lunar_mapper registration pipeline (Chandrayaan-2 TMC-2/OHRC) and deployed the U2E dual-portal MERN job platform.",
       },
       {
         period: "Nov 2026",
         title: "Springer Manuscript & Explainable AI Systems",
         tag: "Research & ML",
         body: "Submitted my first-author fractional-order vitiligo modeling paper with Dr. Sindhu J Achar to Springer's Journal of Mathematical Biology. Built and deployed Explainable Credit Risk (TreeSHAP, ECOA, PDF memos) and Forest Fire Detection (CNNs, Transformers, MobileNetV2, Grad-CAM, NASA VIIRS), alongside AI Fashion Studio.",
+      },
+      {
+        period: "Dec 2026",
+        title: "Lunar_mapper 3D GIS Deployed on Render",
+        tag: "Deployed",
+        body: "Upgraded Lunar_mapper into an interactive 3D lunar GIS web app for Chandrayaan-2 PDS4 datasets (TMC-2, OHRC, and 16-band IIRS)—featuring pure-Python binary parsing, a CesiumJS globe, Three.js SfS/DTM terrain reconstruction, Vikram-limit landing-site hazard mapping, and automated ReportLab PDF reports, containerized with Docker on Render.",
       },
     ],
   },
@@ -87,15 +92,37 @@ const JOURNEY_TABS = [
     milestones: [
       {
         period: "2027 Goal",
-        title: "AI/ML, Vision, Spatial AI & Full-Stack Internships",
+        title: "2027 Internships & New-Grad Career Tracks",
         tag: "Career",
-        body: "Seeking 2027 engineering or research internships (Bengaluru, Hybrid, or Remote) across applied ML, computer vision & OCR, spatial intelligence, quantitative modeling, and AI full-stack product engineering.",
+        body: "Seeking 2027 internships and full-time new-grad roles (Bengaluru, Hybrid, or Remote) anchored in a Mathematics & Computing foundation—spanning applied AI/ML, Generative AI & agentic systems, computer vision, Data Science & Analytics, Software/Backend & AI Full-Stack Engineering, Forward Deployed Engineering, Quantitative Analysis, and Applied Research. Open to product tech, FinTech, R&D labs, industrial automation, robotics, and semiconductor manufacturing.",
+        chips: [
+          "AI / ML Engineer",
+          "Data Scientist",
+          "SDE / Backend",
+          "AI Full-Stack",
+          "Forward Deployed",
+          "Quant / FinTech",
+          "Applied Research",
+        ],
+      },
+      {
+        period: "Upcoming Build",
+        title: "National River Interlinking Digital Twin",
+        tag: "Optimization · Geo",
+        body: "Designing an uncertainty-aware, 20-basin national graph model to mitigate water scarcity by reusing existing reservoirs and transferring surplus monsoon water. Combines network-flow optimization and physics constraints while strictly preserving inter-state water quotas and environmental flow to the oceans.",
+        chips: [
+          "20-Basin Graph",
+          "Network Flow",
+          "Constrained Optimization",
+          "Reservoir Reuse",
+          "E-Flow & Quotas",
+        ],
       },
       {
         period: "Roadmap",
         title: "Piloting SAYUKTA in Real Campus Operations",
-        tag: "Concept → Pilot",
-        body: "Moving SAYUKTA (AI-based water demand forecasting and pump scheduling) from concept into real campus data collection, multi-campus scaling, and eventual smart-city integration.",
+        tag: "Prototype → Pilot",
+        body: "Moving SAYUKTA (AI-based water demand forecasting and pump scheduling) from its deployed Streamlit prototype into real campus data collection, seasonal baseline benchmarking, multi-campus scaling, and eventual smart-city integration.",
       },
       {
         period: "Research",
@@ -216,7 +243,7 @@ export default function Journey() {
                 tabIndex={isActive ? 0 : -1}
                 onClick={() => setActiveId(tab.id)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
-                className={`relative shrink-0 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:px-5 ${
+                className={`relative shrink-0 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface sm:px-5 ${
                   isActive
                     ? "text-ink"
                     : "text-ink-muted hover:text-ink"
@@ -267,7 +294,7 @@ export default function Journey() {
               duration: shouldReduceMotion ? 0 : 0.25,
               ease: "easeOut",
             }}
-            className="mt-10 grid grid-cols-1 items-start gap-8 focus-visible:outline-none lg:grid-cols-12 lg:gap-10"
+            className="mt-10 grid grid-cols-1 items-start gap-8 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 lg:grid-cols-12 lg:gap-10"
           >
             {/* Phase introduction */}
             <div className="lg:sticky lg:top-28 lg:col-span-4">
@@ -285,7 +312,7 @@ export default function Journey() {
               {current.milestones.map((item) => (
                 <article
                   key={item.title}
-                  className="relative rounded-2xl border border-hairline bg-surface-elevated p-5 transition-transform duration-200 hover:-translate-y-0.5 hover:border-accent/40 sm:p-6"
+                  className="relative rounded-2xl border border-hairline bg-surface-elevated p-5 transition-transform duration-200 hover:border-accent/40 motion-safe:hover:-translate-y-0.5 sm:p-6"
                   style={{ boxShadow: "var(--shadow)" }}
                 >
                   {/* Timeline marker */}
@@ -311,6 +338,19 @@ export default function Journey() {
                   <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                     {item.body}
                   </p>
+
+                  {item.chips?.length > 0 && (
+                    <div className="mt-3.5 flex flex-wrap gap-1.5">
+                      {item.chips.map((chip) => (
+                        <span
+                          key={chip}
+                          className="rounded-md border border-hairline bg-surface px-2 py-0.5 font-mono text-[10px] text-ink-muted"
+                        >
+                          {chip}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </article>
               ))}
             </div>
