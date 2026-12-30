@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUp,
   ArrowUpRight,
@@ -91,7 +91,15 @@ function AnantaMark({ className = "w-6 h-6" }) {
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
   const year = new Date().getFullYear();
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   async function handleCopyEmail() {
     try {
@@ -107,7 +115,8 @@ export default function Contact() {
       document.body.removeChild(textarea);
     }
     setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
+    if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => setCopied(false), 1800);
   }
 
   return (
@@ -118,10 +127,13 @@ export default function Contact() {
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: shouldReduceMotion ? 0 : 0.55,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             style={{ boxShadow: "var(--shadow)" }}
             className="relative overflow-hidden rounded-3xl border border-hairline bg-surface-elevated p-8 sm:p-12 lg:p-16 text-center"
           >
@@ -149,9 +161,10 @@ export default function Contact() {
               </h2>
 
               <p className="mt-4 text-sm sm:text-base leading-relaxed text-ink-soft">
-                Open to 2027 internships and research collaborations in AI/ML,
-                computer vision &amp; spatial intelligence, quantitative
-                modeling, and full-stack software engineering.
+                Open to 2027 internships, new-grad roles, and research
+                collaborations across AI/ML, data science, computer vision &amp;
+                spatial intelligence, quantitative modeling, full-stack, and
+                forward deployed engineering.
               </p>
 
               <p className="mt-4 inline-flex items-center justify-center gap-1.5 font-mono text-xs text-ink-muted leading-none">
@@ -162,7 +175,7 @@ export default function Contact() {
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <a
                   href={`mailto:${EMAIL}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-accent text-white dark:text-[#06140f] px-6 py-3 text-xs sm:text-sm font-medium hover:bg-accent-strong transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent text-white dark:text-[#06140f] px-6 py-3 text-xs sm:text-sm font-medium hover:bg-accent-strong transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated"
                 >
                   <Mail className="w-4 h-4 shrink-0" />
                   <span>{EMAIL}</span>
@@ -172,7 +185,7 @@ export default function Contact() {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-live="polite"
-                  className="inline-flex items-center gap-2 rounded-full border border-hairline bg-canvas px-5 py-3 text-xs sm:text-sm font-medium text-ink hover:border-accent transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-hairline bg-canvas px-5 py-3 text-xs sm:text-sm font-medium text-ink hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated"
                 >
                   {copied ? (
                     <Check className="w-4 h-4 text-accent" />
@@ -224,7 +237,7 @@ export default function Contact() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <a href="#home" className="group inline-flex items-center gap-3 text-ink">
-              <AnantaMark className="w-6 h-6 text-accent transition-transform duration-300 group-hover:scale-105" />
+              <AnantaMark className="w-6 h-6 text-accent transition-transform duration-300 motion-safe:group-hover:scale-105" />
               <div className="leading-none">
                 <span className="block font-serif text-lg tracking-[0.2em] text-ink group-hover:text-accent transition-colors">
                   ANANTA
