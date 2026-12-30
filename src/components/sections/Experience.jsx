@@ -29,17 +29,6 @@ const EXPERIENCE = [
   },
 ];
 
-const ADDITIONAL_PROGRAMS = [
-  {
-    name: "SPECTO V Internship Program",
-    note: "Registered via Directorate of Training & Placements, MSRUAS (Nov 2026).",
-  },
-  {
-    name: "Labmentix Internship Orientation",
-    note: "Attended in-person orientation in Tavarekere, Bengaluru (Nov 2026).",
-  },
-];
-
 const EDUCATION = {
   degree: "B.Tech. in Mathematics and Computing",
   institution: "M. S. Ramaiah University of Applied Sciences (MSRUAS)",
@@ -84,7 +73,7 @@ const SKILL_GROUPS = [
       "Fractional-Order Modeling",
       "SymPy",
       "OpenCV (SIFT/FLANN/RANSAC)",
-      "pds4_tools",
+      "PDS4 (NumPy / XML)",
       "NASA VIIRS",
       "NumPy & SciPy",
       "Basel WoE Scorecards",
@@ -98,10 +87,12 @@ const SKILL_GROUPS = [
       "Vite",
       "Tailwind CSS",
       "Three.js / R3F",
+      "CesiumJS",
       "Framer Motion",
       "FastAPI & WebSockets",
       "Node.js & Express",
       "Flask",
+      "Gunicorn",
       "Streamlit",
     ],
   },
@@ -111,6 +102,8 @@ const SKILL_GROUPS = [
     items: [
       "Pandas",
       "Matplotlib",
+      "Plotly",
+      "ReportLab",
       "MongoDB Atlas",
       "Power BI",
       "Tableau",
@@ -162,8 +155,8 @@ const COURSEWORK = [
     ],
   },
   {
-    provider: "Google Cloud",
-    items: ["Learn with Communities"],
+    provider: "Google Cloud Skills Boost",
+    items: ["10 completed courses (Oct 2026)"],
   },
 ];
 
@@ -241,25 +234,6 @@ export default function Experience() {
                 </ul>
               </motion.article>
             ))}
-
-            <motion.div
-              {...reveal(0.12)}
-              className="rounded-2xl border border-hairline bg-canvas p-5"
-            >
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted leading-none">
-                Additional Participation
-              </p>
-              <div className="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {ADDITIONAL_PROGRAMS.map((prog) => (
-                  <div key={prog.name} className="text-xs leading-relaxed">
-                    <span className="font-medium text-ink block">
-                      {prog.name}
-                    </span>
-                    <span className="text-ink-muted">{prog.note}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
           </div>
 
           <div className="lg:col-span-5 space-y-5">
@@ -296,7 +270,7 @@ export default function Experience() {
                     0 Backlogs
                   </div>
                   <div className="text-[11px] text-ink-muted mt-2">
-                    Live &amp; closed
+                    Clean record
                   </div>
                 </div>
               </div>
