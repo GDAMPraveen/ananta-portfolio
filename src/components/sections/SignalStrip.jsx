@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const SIGNALS = [
   {
@@ -28,6 +28,8 @@ const SIGNALS = [
 ];
 
 export default function SignalStrip() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       aria-label="Key academic and engineering highlights"
@@ -37,18 +39,18 @@ export default function SignalStrip() {
         {SIGNALS.map((item, idx) => (
           <motion.div
             key={item.label}
-            initial={{ opacity: 0, y: 14 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{
-              duration: 0.45,
-              delay: idx * 0.06,
+              duration: shouldReduceMotion ? 0 : 0.45,
+              delay: shouldReduceMotion ? 0 : idx * 0.06,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="flex flex-col"
           >
             <div className="flex items-baseline gap-1.5">
-              <span className="font-serif text-3xl sm:text-4xl text-ink leading-none">
+              <span className="font-serif text-3xl sm:text-4xl text-ink leading-none tabular-nums">
                 {item.value}
               </span>
               <span className="font-mono text-xs text-accent">{item.unit}</span>
