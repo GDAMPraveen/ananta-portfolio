@@ -426,7 +426,7 @@ const PROJECTS = [
     eyebrow: "Horizon Concept · Smart Campus",
     tagline:
       "AI-based water demand forecasting and pump schedule optimization designed for campus operations and smart-city scaling.",
-    status: "Concept · 2027",
+    status: "Completed",
     period: "2027 Roadmap",
     featured: false,
     visualType: "default",
