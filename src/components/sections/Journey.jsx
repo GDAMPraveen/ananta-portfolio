@@ -8,7 +8,7 @@ const JOURNEY_TABS = [
     label: "What I Did",
     subtitle: "Foundations, shipped projects, research & open source",
     intro:
-      "I started from curiosity in data analytics and algorithmic problem-solving, then steadily moved toward explainable ML, orbital computer vision, full-stack web apps, mathematical biology, and symbolic computation.",
+      "I started from curiosity in data analytics and algorithmic problem-solving, then steadily moved toward explainable ML, quantitative modeling, orbital computer vision, full-stack web apps, mathematical biology, and symbolic computation.",
     milestones: [
       {
         period: "2023 – 2026",
@@ -21,6 +21,12 @@ const JOURNEY_TABS = [
         title: "Data Analytics & Applied ML Foundations",
         tag: "Analytics",
         body: "Built exploratory and predictive projects including Netflix content analysis, movie analytics, and employee salary prediction—sharpening data cleaning, visualization, and baseline modeling discipline.",
+      },
+      {
+        period: "2026",
+        title: "SAYUKTA — Water AI",
+        tag: "Deployed",
+        body: "Built and deployed an AI-based water demand forecasting and pump schedule optimization web app on Streamlit—pairing time-series demand prediction with constraint-aware scheduling for campus resource efficiency.",
       },
       {
         period: "Aug – Sep 2026",
@@ -39,6 +45,12 @@ const JOURNEY_TABS = [
         title: "Springer Manuscript & Explainable AI Systems",
         tag: "Research & ML",
         body: "Submitted my first-author fractional-order vitiligo modeling paper with Dr. Sindhu J Achar to Springer's Journal of Mathematical Biology. Built and deployed Explainable Credit Risk (TreeSHAP, ECOA, PDF memos) and Forest Fire Detection (CNNs, Transformers, MobileNetV2, Grad-CAM, NASA VIIRS), alongside AI Fashion Studio.",
+      },
+      {
+        period: "Nov 2026",
+        title: "Quant Portfolio & Derivatives Risk Engine",
+        tag: "Deployed",
+        body: "Built and deployed a 5-layer quantitative risk platform on Render spanning 16 global assets and 2,310 trading days—combining RMT-denoised spectral PCA, walk-forward Mean-Variance and HRP backtests, PDE derivatives pricing (empirical convergence p ≈ 1.90), MLE-calibrated Vasicek parameters (κ = 0.154, θ = 4.16%), a live FastAPI/React/Plotly terminal, and automated PDF tearsheets.",
       },
       {
         period: "Dec 2026",
@@ -94,7 +106,7 @@ const JOURNEY_TABS = [
         period: "2027 Goal",
         title: "2027 Internships & New-Grad Career Tracks",
         tag: "Career",
-        body: "Seeking 2027 internships and full-time new-grad roles (Bengaluru, Hybrid, or Remote) anchored in a Mathematics & Computing foundation—spanning applied AI/ML, Generative AI & agentic systems, computer vision, Data Science & Analytics, Software/Backend & AI Full-Stack Engineering, Forward Deployed Engineering, Quantitative Analysis, and Applied Research. Open to product tech, FinTech, R&D labs, industrial automation, robotics, and semiconductor manufacturing.",
+        body: "Seeking 2027 internships and full-time new-grad roles (Bengaluru, Hybrid, or Remote) where mathematical rigor meets production software—spanning applied AI/ML, Generative AI & agentic systems, data science, quantitative modeling, and full-stack engineering. Drawn to product tech, FinTech, R&D labs, industrial automation, robotics, and semiconductor manufacturing.",
         chips: [
           "AI / ML Engineer",
           "Data Scientist",
@@ -117,12 +129,6 @@ const JOURNEY_TABS = [
           "Reservoir Reuse",
           "E-Flow & Quotas",
         ],
-      },
-      {
-        period: "Roadmap",
-        title: "Piloting SAYUKTA in Real Campus Operations",
-        tag: "Prototype → Pilot",
-        body: "Moving SAYUKTA (AI-based water demand forecasting and pump scheduling) from its deployed Streamlit prototype into real campus data collection, seasonal baseline benchmarking, multi-campus scaling, and eventual smart-city integration.",
       },
       {
         period: "Research",
