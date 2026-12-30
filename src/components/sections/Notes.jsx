@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const NOTES = [
   {
@@ -9,7 +9,7 @@ const NOTES = [
     title: "Let Mathematics Lead the Model",
     excerpt:
       "A neural network that ignores conservation laws, domain structure, or memory effects only holds inside the narrowest slice of its training table.",
-    body: "That is why my work moves between Caputo fractional equations, SymPy algebra, Lunar-Lambert optics, Faraday PEM physics, and machine learning. Understanding the governing structure makes models smaller, easier to debug, and far more honest under distribution shift.",
+    body: "That is why my work moves between Caputo fractional equations, SymPy algebra, Lunar-Lambert optics, Faraday PEM physics, Random Matrix Theory, and machine learning. Understanding the governing structure makes models smaller, easier to debug, and far more honest under distribution shift.",
   },
   {
     id: "02",
@@ -24,12 +24,12 @@ const NOTES = [
   {
     id: "03",
     category: "Engineering Bar",
-    tag: "Mindset · 2026",
+    tag: "Mindset",
     accentVar: "var(--peach)",
     title: "Crossing the Gap to Industry-Level Work",
     excerpt:
       "Getting a demo live is milestone one. Real engineering starts when you ask what breaks under drift, bad inputs, latency spikes, or cold starts.",
-    body: "I stay deliberate about where my current projects still need hardening—automated CI checks, drift monitoring, latency budgets, and real-world sensor validation like my roadmap for SAYUKTA. Building toward that production bar is my main priority heading into 2027.",
+    body: "I stay deliberate about where my current projects still need hardening—automated CI checks, drift monitoring, latency budgets, and real-world sensor validation for deployed apps like SAYUKTA. Building toward that production bar is my main priority heading into 2027.",
   },
   {
     id: "04",
@@ -39,18 +39,24 @@ const NOTES = [
     title: "Why This Portfolio Is Named ANANTA",
     excerpt:
       "Ananta means infinite—not as hype, but as a reminder to stay a student of fundamentals while building across domains.",
-    body: "I like translating crisp mathematical reasoning into calm, tactile interfaces—which is why ANANTA opens in warm scientific daylight with interactive phyllotaxis geometry instead of a dark-neon template. Outside code and proofs, I also enjoy narrative fiction, including writing a modernized dramatic story adaptation.",
+    body: "I like translating crisp mathematical reasoning into calm, tactile interfaces—which is why ANANTA opens in warm scientific daylight with interactive phyllotaxis geometry instead of a dark-neon template. Outside code and proofs, I also enjoy narrative fiction, including writing a modernized dramatic story adaptation inspired by Kannada literature.",
   },
 ];
 
-const reveal = (delay = 0) => ({
-  initial: { opacity: 0, y: 16 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.15 },
-  transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] },
-});
-
 export default function Notes() {
+  const shouldReduceMotion = useReducedMotion();
+
+  const reveal = (delay = 0) => ({
+    initial: shouldReduceMotion ? false : { opacity: 0, y: 16 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.15 },
+    transition: {
+      duration: shouldReduceMotion ? 0 : 0.5,
+      delay: shouldReduceMotion ? 0 : delay,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  });
+
   return (
     <section
       id="notes"
