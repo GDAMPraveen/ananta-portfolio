@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+
+import { useId, useRef, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 const JOURNEY_TABS = [
   {
@@ -114,59 +115,126 @@ const JOURNEY_TABS = [
 
 export default function Journey() {
   const [activeId, setActiveId] = useState("now");
-  const current = JOURNEY_TABS.find((t) => t.id === activeId) ?? JOURNEY_TABS[0];
+  const tabRefs = useRef([]);
+  const idPrefix = useId();
+  const shouldReduceMotion = useReducedMotion();
+
+  const current =
+    JOURNEY_TABS.find((tab) => tab.id === activeId) ?? JOURNEY_TABS[0];
+
+  const getTabId = (id) => `journey-${idPrefix}-tab-${id}`;
+  const getPanelId = (id) => `journey-${idPrefix}-panel-${id}`;
+
+  const handleTabKeyDown = (event, currentIndex) => {
+    let nextIndex = currentIndex;
+
+    switch (event.key) {
+      case "ArrowRight":
+        nextIndex = (currentIndex + 1) % JOURNEY_TABS.length;
+        break;
+      case "ArrowLeft":
+        nextIndex =
+          (currentIndex - 1 + JOURNEY_TABS.length) % JOURNEY_TABS.length;
+        break;
+      case "Home":
+        nextIndex = 0;
+        break;
+      case "End":
+        nextIndex = JOURNEY_TABS.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+
+    const nextTab = JOURNEY_TABS[nextIndex];
+    setActiveId(nextTab.id);
+    tabRefs.current[nextIndex]?.focus();
+  };
 
   return (
-    <section id="journey" className="py-20 sm:py-28 bg-canvas">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Section Heading */}
+    <section
+      id="journey"
+      aria-labelledby={`journey-${idPrefix}-heading`}
+      className="bg-canvas py-20 sm:py-28"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        {/* Section heading */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.55,
+            ease: [0.22, 1, 0.36, 1],
+          }}
           className="max-w-2xl"
         >
-          <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] uppercase text-accent mb-4">
+          <div className="mb-4 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
             <span className="opacity-70">01</span>
-            <span className="h-px w-8 bg-accent/40" aria-hidden="true" />
+            <span
+              className="h-px w-8 bg-accent/40"
+              aria-hidden="true"
+            />
             <span>Past · Present · Horizon</span>
           </div>
-          <h2 className="text-4xl sm:text-5xl font-serif leading-[1.08] tracking-tight text-ink">
+
+          <h2
+            id={`journey-${idPrefix}-heading`}
+            className="font-serif text-4xl leading-[1.08] tracking-tight text-ink sm:text-5xl"
+          >
             What I did, what I’m doing now, and what’s next.
           </h2>
+
           <p className="mt-4 text-base leading-relaxed text-ink-soft">
             A clear look at my arc from foundational math and analytics to
             deployed AI systems, open-source contributions, and 2027 goals.
           </p>
         </motion.div>
 
-        {/* Tab Switcher */}
+        {/* Accessible tab switcher */}
         <div
           role="tablist"
-          aria-label="Timeline phase"
-          className="mt-10 inline-flex flex-wrap gap-1.5 rounded-2xl border border-hairline bg-surface p-1.5"
+          aria-label="Journey phases"
+          className="mt-10 flex w-full gap-1.5 overflow-x-auto rounded-2xl border border-hairline bg-surface p-1.5 sm:inline-flex sm:w-auto"
         >
-          {JOURNEY_TABS.map((tab) => {
+          {JOURNEY_TABS.map((tab, index) => {
             const isActive = tab.id === activeId;
+
             return (
               <button
                 key={tab.id}
-                role="tab"
+                ref={(element) => {
+                  tabRefs.current[index] = element;
+                }}
+                id={getTabId(tab.id)}
                 type="button"
+                role="tab"
                 aria-selected={isActive}
+                aria-controls={getPanelId(tab.id)}
+                tabIndex={isActive ? 0 : -1}
                 onClick={() => setActiveId(tab.id)}
-                className={`relative px-4 sm:px-5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                  isActive ? "text-ink" : "text-ink-muted hover:text-ink"
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
+                className={`relative shrink-0 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:px-5 ${
+                  isActive
+                    ? "text-ink"
+                    : "text-ink-muted hover:text-ink"
                 }`}
               >
                 {isActive && (
                   <motion.span
-                    layoutId="journey-tab-pill"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-xl bg-surface-elevated border border-hairline shadow-sm"
+                    layoutId={`journey-${idPrefix}-tab-pill`}
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 380, damping: 32 }
+                    }
+                    className="absolute inset-0 rounded-xl border border-hairline bg-surface-elevated shadow-sm"
+                    aria-hidden="true"
                   />
                 )}
+
                 <span className="relative z-10 flex items-center gap-2">
                   <span className="font-mono text-[11px] text-accent">
                     {tab.index}
@@ -178,49 +246,69 @@ export default function Journey() {
           })}
         </div>
 
-        {/* Active Phase Panel */}
-        <AnimatePresence mode="wait">
+        {/* Active phase panel */}
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={current.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            id={getPanelId(current.id)}
             role="tabpanel"
-            className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"
+            aria-labelledby={getTabId(current.id)}
+            tabIndex={0}
+            initial={
+              shouldReduceMotion ? false : { opacity: 0, y: 12 }
+            }
+            animate={{ opacity: 1, y: 0 }}
+            exit={
+              shouldReduceMotion
+                ? { opacity: 1 }
+                : { opacity: 0, y: -8 }
+            }
+            transition={{
+              duration: shouldReduceMotion ? 0 : 0.25,
+              ease: "easeOut",
+            }}
+            className="mt-10 grid grid-cols-1 items-start gap-8 focus-visible:outline-none lg:grid-cols-12 lg:gap-10"
           >
-            <div className="lg:col-span-4 lg:sticky lg:top-28">
+            {/* Phase introduction */}
+            <div className="lg:sticky lg:top-28 lg:col-span-4">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
                 {current.subtitle}
               </p>
+
               <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
                 {current.intro}
               </p>
             </div>
 
-            <div className="lg:col-span-8 relative pl-6 sm:pl-8 border-l border-hairline space-y-5">
+            {/* Timeline */}
+            <div className="relative space-y-5 border-l border-hairline pl-6 sm:pl-8 lg:col-span-8">
               {current.milestones.map((item) => (
                 <article
                   key={item.title}
+                  className="relative rounded-2xl border border-hairline bg-surface-elevated p-5 transition-transform duration-200 hover:-translate-y-0.5 hover:border-accent/40 sm:p-6"
                   style={{ boxShadow: "var(--shadow)" }}
-                  className="relative rounded-2xl border border-hairline bg-surface-elevated p-5 sm:p-6 transition-transform duration-200 hover:-translate-y-0.5 hover:border-accent/40"
                 >
+                  {/* Timeline marker */}
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[31px] sm:-left-[39px] top-7 w-3 h-3 rounded-full bg-surface-elevated border-2 border-accent"
+                    className="absolute -left-[31px] top-7 h-3 w-3 rounded-full border-2 border-accent bg-surface-elevated sm:-left-[39px]"
                   />
+
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] text-accent tracking-wide">
+                    <span className="font-mono text-[11px] tracking-wide text-accent">
                       {item.period}
                     </span>
-                    <span className="rounded-full bg-surface px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink-muted border border-hairline">
+
+                    <span className="rounded-full border border-hairline bg-surface px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
                       {item.tag}
                     </span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-serif text-ink mt-2 leading-snug">
+
+                  <h3 className="mt-2 font-serif text-xl leading-snug text-ink sm:text-2xl">
                     {item.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-ink-soft mt-2">
+
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                     {item.body}
                   </p>
                 </article>
