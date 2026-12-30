@@ -31,8 +31,7 @@ const PROJECTS = [
     visualType: "hydrogen",
     categories: ["active", "ai-ml", "research-geo"],
     githubUrl: "https://github.com/GDAMPraveen/HydrogenDigitalTwin",
-    // Paste your exact Vercel / Render link here when ready
-    liveUrl: null,
+    liveUrl: "https://hydrogen-digital-twin.vercel.app/",
     deploymentNote: "Render API (Docker) · Vercel UI",
     stack: [
       "Python",
@@ -104,7 +103,7 @@ const PROJECTS = [
     visualType: "credit",
     categories: ["ai-ml"],
     githubUrl: "https://github.com/GDAMPraveen/explainable-credit-risk",
-    liveUrl: null,
+    liveUrl: "https://explainable-credit-risk.onrender.com/",
     deploymentNote: "Hosted on Render (FastAPI)",
     stack: [
       "Python",
@@ -168,14 +167,14 @@ const PROJECTS = [
     eyebrow: "Deployed Flagship · Satellite Computer Vision",
     tagline:
       "Hybrid CNN, Transformer, and fine-tuned MobileNetV2 wildfire detection pipeline with Grad-CAM explainability and NASA VIIRS imagery.",
-    status: "Deployed on Render",
+    status: "Deployed on Streamlit",
     period: "Nov 2026",
     featured: true,
     visualType: "wildfire",
     categories: ["ai-ml", "research-geo"],
     githubUrl: "https://github.com/GDAMPraveen/Forest-Fire-Detection-dl",
-    liveUrl: null,
-    deploymentNote: "Hosted on Render",
+    liveUrl: "https://forest-fire-detection-dl-w8mtbqwcqsswh4mjpzr7rb.streamlit.app/",
+    deploymentNote: "Hosted on Streamlit",
     stack: [
       "TensorFlow",
       "Keras",
@@ -219,7 +218,7 @@ const PROJECTS = [
       {
         layer: "05",
         name: "Batch Screening",
-        detail: "Single and batch image inference deployed via Render.",
+        detail: "Single and batch image inference deployed via Streamlit.",
       },
     ],
     decisions: [
@@ -313,7 +312,11 @@ const PROJECTS = [
     visualType: "default",
     categories: ["fullstack"],
     githubUrl: "https://github.com/GDAMPraveen/u2e-platform",
-    liveUrl: null,
+    liveUrl: "https://u2e-platform-rq51.vercel.app",
+    extraLinks: [
+      { label: "Employer Portal", url: "https://u2e-platform-n15f.vercel.app" },
+      { label: "Backend API", url: "https://u2e-platform-api.onrender.com" },
+    ],
     deploymentNote: "Frontend on Vercel · API on Render",
     stack: ["React", "Vite", "Node.js", "Express", "MongoDB Atlas", "REST API"],
     metrics: [
@@ -353,7 +356,7 @@ const PROJECTS = [
     visualType: "default",
     categories: ["ai-ml"],
     githubUrl: "https://github.com/GDAMPraveen/MaternaLens-AI",
-    liveUrl: null,
+    liveUrl: "https://maternalens-ai-mknaw47edrux4hcrlzju98.streamlit.app/",
     deploymentNote: "Streamlit + IBM watsonx.ai",
     stack: ["Python", "Streamlit", "IBM watsonx.ai", "Llama 3.3 70B", "Granite", "Pandas"],
     metrics: [
@@ -391,8 +394,8 @@ const PROJECTS = [
     featured: false,
     visualType: "default",
     categories: ["ai-ml"],
-    githubUrl: "https://github.com/GDAMPraveen",
-    liveUrl: null,
+    githubUrl: "https://github.com/GDAMPraveen/AI-FASHION-DESIGN-STUDIO",
+    liveUrl: "https://ai-fashion-design-studio-5ahq3bqo6xfw567evh96e3.streamlit.app/",
     deploymentNote: "Streamlit + OpenCV + ReportLab",
     stack: ["Python", "Streamlit", "OpenCV", "ReportLab", "Generative AI"],
     metrics: [
@@ -428,8 +431,8 @@ const PROJECTS = [
     featured: false,
     visualType: "default",
     categories: ["concept", "research-geo"],
-    githubUrl: "https://github.com/GDAMPraveen",
-    liveUrl: null,
+    githubUrl: "https://github.com/GDAMPraveen/AI-Based-Water-Demand-Forecast",
+    liveUrl: "https://ai-based-water-demand-forecast-hvc7kkta5oif8bvytmhbp3.streamlit.app/",
     deploymentNote: "Roadmap concept · pilot next",
     stack: ["Time-Series ML", "Optimization", "IoT Sensors", "Python"],
     metrics: [
@@ -738,9 +741,21 @@ function CaseStudyModal({ project, onClose }) {
                   className="inline-flex items-center gap-2 rounded-full bg-accent-soft border border-accent/40 px-4 py-2 text-xs font-medium text-accent"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
-                  Open Live App
+                  {project.slug === "u2e-platform" ? "Candidate Portal" : "Open Live App"}
                 </a>
               )}
+              {project.extraLinks?.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-4 py-2 text-xs font-medium text-ink-soft hover:border-accent hover:text-accent transition-colors"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  {link.label}
+                </a>
+              ))}
               <span className="font-mono text-[11px] text-ink-muted">{project.deploymentNote}</span>
             </div>
           </div>
@@ -1072,15 +1087,28 @@ export default function Projects() {
                   >
                     Details <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${project.title} repository on GitHub`}
-                    className="text-ink-muted hover:text-accent transition-colors"
-                  >
-                    <GithubIcon />
-                  </a>
+                  <div className="flex items-center gap-3">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${project.title} live app`}
+                        className="text-ink-muted hover:text-accent transition-colors"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${project.title} repository on GitHub`}
+                      className="text-ink-muted hover:text-accent transition-colors"
+                    >
+                      <GithubIcon />
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}
