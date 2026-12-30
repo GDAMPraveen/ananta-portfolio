@@ -243,7 +243,7 @@ const PROJECTS = [
     visualType: "lunar",
     categories: ["research-geo", "ai-ml"],
     githubUrl: "https://github.com/GDAMPraveen/Lunar_mapper",
-    liveUrl: null,
+    liveUrl: "https://lunar-mapper.onrender.com/",
     deploymentNote: "Flask backend pipeline + PDS4 tools",
     stack: [
       "Python",
